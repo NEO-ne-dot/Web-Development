@@ -1,0 +1,250 @@
+* {
+    font-family: "Montserrat", sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background-color: #f4f4f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 1. ANA BEYAZ KUTU (SAHNE) */
+.container {
+    position: relative;
+    width: 750px;
+    height: 520px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
+    overflow: hidden; /* Dışarı taşan formları ve panelleri gizler */
+}
+.forms-container h1{
+    font-size: 20px;
+    position: absolute;
+    top : 0;
+}
+.social-container{
+    display: flex;
+    justify-content: center;
+    gap : 30px;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+.social-container a.social {
+    border : 1px solid #DDDDDD;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height : 38px;
+    color : #333333;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+/* 2. FORMLARI TUTAN SOL BÖLÜM */
+.forms-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%; /* Kutunun sadece yarısını kaplasın */
+    height: 100%;
+}
+
+/* İki formun da ortak stili (Üst üste binecekler, animasyonla kayacaklar) */
+form {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 40px;
+    background: white;
+    transition: all 0.6s ease-in-out;
+}
+
+/* Giriş ve Kayıt iç hizalamaları */
+.Log-In, .Sign-Up {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    height: auto;
+    padding: 20px 0;
+    gap: 9px; /* Inputların aralarındaki dikey boşluk */
+    width: 90%;
+    max-width: 260px;
+    
+}
+
+/* 3. RENKLİ GEÇİŞ PANELİ (OVERLAY) MOTORU */
+.overlay-container {
+    position: absolute;
+    top: 0;
+    left: 50%; /* İlk başta sağ yarıyı kaplasın */
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    transition: transform  0.6s ease-in-out;
+    z-index: 100;
+}
+
+.overlay {
+    background: #ff4b2b;
+    color: #ffffff;
+    position: relative;
+    left: -100%;
+    height: 100%;
+    width: 200%; 
+    transform: translateX(0);
+    transition: transform 0.6s ease-in-out;
+}
+
+/* HTML'indeki "overlay-panel" ve "overlay-pannel" yapılarına göre eşleştirme */
+.overlay-panel {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 40px;
+    text-align: center;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    transition: transform 0.6s ease-in-out;
+}
+
+.overlay-left {
+    transform: translateX(-200%); /* Başta solda gizli */
+}
+
+.overlay-right {
+    right: 0;
+    transform: translateX(0); /* Başta sağda görünür */
+}
+
+/* 4. ELEMENT STİLLERİ (INPUT VE BUTONLAR) */
+input {
+    border: 1px solid #ff4d4d;
+    background-color: #fafafa;
+    border-radius: 8px;
+    height: 38px;
+    width: 100%;
+    padding: 10px;
+    outline: none;
+}
+
+button {
+    background-color: #ff4b2b;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 5px;
+}
+
+/* Panellerin içindeki şeffaf buton */
+.ghost_btn {
+    background-color: transparent;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    width: auto;
+    padding: 8px 25px;
+    border-radius: 20px;
+}
+
+.toggle-text {
+    text-align: center;
+    margin-top: 12px;
+    color: #666;
+}
+
+.toggle-text span {
+    color: #007bff;
+    cursor: pointer;
+    font-weight: bold;
+    display: block;
+}
+
+
+
+/* ==========================================
+   5. ANIMASYON TETİKLENDİĞİNDE ÇALIŞACAK SINIFLAR
+   ========================================== */
+
+/* Tetiklendiğinde renkli paneli sola kaydır */
+.container.right-panel-active .overlay-container {
+    transform: translateX(-100%);
+}
+
+/* Renk dengesini zıt yöne kaydır */
+.container.right-panel-active .overlay {
+    transform: translateX(50%);
+}
+
+/* Formları kaydırarak yer değiştir */
+.container.right-panel-active .overlay-left {
+    transform: translateX(0);
+}
+
+.container.right-panel-active .overlay-right {
+    transform: translateX(200%);
+}
+
+/* ==========================================
+   6. FORMLARIN KAYMA VE KATMAN AYARLARI (EKSİK KISIM)
+   ========================================== */
+
+/* 1. Normal durumda Sign-Up formunu arkaya gizle ve görünmez yap */
+#signupForm {
+    opacity: 0;
+    z-index: 1;
+}
+
+/* 2. Normal durumda Log-In formu en üstte ve görünür olsun */
+#loginForm {
+    opacity: 1;
+    z-index: 2;
+}
+
+/* 3. Animasyon tetiklendiğinde (Butona basıldığında) Form Trenini Sağa Kaydır */
+.container.right-panel-active form {
+    transform: translateX(100%);
+}
+
+/* 4. Butona basıldığında Sign-Up formunu öne çıkar ve görünür yap */
+.container.right-panel-active #signupForm {
+    opacity: 1;
+    z-index: 5;
+    animation: show 0.6s; /* Formun pürüzsüz belirmesi için */
+}
+
+/* 5. Butona basıldığında Log-In formunu arkaya at ve gizle */
+.container.right-panel-active #loginForm {
+    opacity: 0;
+    z-index: 1;
+}
+
+/* Kayıt formunun ani parlamasını engelleyen pürüzsüz geçiş efekti */
+@keyframes show {
+    0%, 49.99% {
+        opacity: 0;
+        z-index: 1;
+    }
+    50%, 100% {
+        opacity: 1;
+        z-index: 5;
+    }
+}
+

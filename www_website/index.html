@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Hello</title>
+    <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome İkon Kütüphanesi -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    
+    <div class="container" id="container">
+        <!--LogIn Form-->
+
+        <!-- CSS'indeki (.forms-container) trenini başlatıyoruz -->
+        <div class="forms-container">
+            <form id="loginForm">
+                <div class="Log-In">
+                    <h1>Login</h1>
+                    <div class="social-container">
+                        <a href="#" class="social"><i class="fa-brands fa-google"></i></a>
+                        <a href="#" class="social"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social"><i class="fa-brands fa-linkedin"></i></i></a>
+                    </div>
+                    <label for="LogIn-Fname">First Name  </label>
+                    <input type="text" id="LogIn-Fname" placeholder="First Name" required>
+
+                    <label for="LogIn-Lname">Last Name  </label>
+                    <input type="text" id="LogIn-Lname" placeholder="Last Name" required>
+                    
+                    <label for="LogIn-Email">Email   </label>
+                    <input type="email" id="LogIn-Email" placeholder="E-mail" required>
+
+                    <label for="LogIn-Pass">Password   </label>
+                    <input type="password" id="LogIn-Pass" placeholder="Password" maxlength="18" required>
+
+                    <button type ="submit" id="LoginBtn">Log In</button>
+                </div>
+            </form>
+            
+
+            <!--SıgnUp Form-->
+            <form id="signupForm">
+                <div class="Sign-Up">
+                    <h1>Sign Up</h1>
+                    <div class="social-container">
+                        <a href="#" class="social"><i class="fa-brands fa-google"></i></a>
+                        <a href="#" class="social"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social"><i class="fa-brands fa-linkedin"></i></i></a>
+                    </div>
+                    <label for="SignUp-Fname">First Name  </label>
+                    <input type="text" id="SignUp-Fname" placeholder="First Name" required>
+
+                    <label for="SignUp-Lname">Last Name  </label>
+                    <input type="text" id="SignUp-Lname" placeholder="Last Name" required>
+                    
+                    <label for="SignUp-Email">Email   </label>
+                    <input type="email" id="SignUp-Email" placeholder="E-mail" required>
+
+                    <label for="SignUp-Pass">Password   </label>
+                    <input type="password" id="SignUp-Pass" placeholder="Password" maxlength="18" required>
+
+                    <button type ="submit" id="SignUpBtn">Sign Up</button>
+                </div>
+            </form>
+        </div> <!-- forms-container burada bitti. Formlar kutusu kapandı. -->
+
+        <!-- CSS'indeki (.overlay-container) kuralları için panel dışarıda başlıyor -->
+        <div class="overlay-container" id="overlayContainer">
+            <div class="overlay"> <!-- CSS'teki .overlay kuralıyla tam eşleşsin diye küçük harf yapıldı -->
+                
+                <div class="overlay-panel overlay-right">
+                    <h2>Hello !</h2>
+                    <p>Don't u have Accaount ? </p>
+                    <button class="ghost_btn" id="toSignUp_">Sign Up</button>
+                </div>
+                
+                <!-- CSS'indeki .overlay-panel kuralını yakalaması için 'overlay-pannel' buraya panel olarak çekildi -->
+                <div class="overlay-panel overlay-left">
+                    <h2>Hello !</h2>
+                    <p>Already u Have an Account ?</p>
+                    <button class="ghost_btn" id="toLogIn_">Log In</button>
+                </div>
+
+            </div>
+        </div>
+               
+    </div> <!-- .container burada kapanıyor -->
+    
+   
+
+    <script src="script.js"></script>
+</body>
+</html>
